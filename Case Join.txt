@@ -1,0 +1,140 @@
+
+Setting environment for using XAMPP for Windows.
+user@DESKTOP-1AO9L7P c:\xampp
+# mysql -u root
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 54
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> create database latihan_join;
+Query OK, 1 row affected (0.110 sec)
+
+MariaDB [(none)]> use latihan_join;
+Database changed
+MariaDB [latihan_join]> create table siswa(
+    -> id_siswa int primary key,
+    -> nama varchar(100),
+    -> kelas varchar(10));
+Query OK, 0 rows affected (1.652 sec)
+
+MariaDB [latihan_join]> create table nilai(
+    -> id_nilai int primary key,
+    -> id_siswa int,
+    -> mapel varchar(50),
+    -> nilai int);
+Query OK, 0 rows affected (0.214 sec)
+
+MariaDB [latihan_join]> describe siswa;
++----------+--------------+------+-----+---------+-------+
+| Field    | Type         | Null | Key | Default | Extra |
++----------+--------------+------+-----+---------+-------+
+| id_siswa | int(11)      | NO   | PRI | NULL    |       |
+| nama     | varchar(100) | YES  |     | NULL    |       |
+| kelas    | varchar(10)  | YES  |     | NULL    |       |
++----------+--------------+------+-----+---------+-------+
+3 rows in set (0.342 sec)
+
+MariaDB [latihan_join]> describe nilai;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| id_nilai | int(11)     | NO   | PRI | NULL    |       |
+| id_siswa | int(11)     | YES  |     | NULL    |       |
+| mapel    | varchar(50) | YES  |     | NULL    |       |
+| nilai    | int(11)     | YES  |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+4 rows in set (0.019 sec)
+
+MariaDB [latihan_join]> insert into siswa (id_siswa, nama, kelas) values
+    -> (1,'Andi','X RPL 1'),
+    -> (2,'Budi','X RPL 1'),
+    -> (3,'Citra','X RPL 2'),
+    -> (4,'Dinda','X RPL 2'),
+    -> (5,'Eko','X RPL 3');
+Query OK, 5 rows affected (0.147 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+MariaDB [latihan_join]> insert into nilai (id_nilai, id_siswa, mapel, nilai) values
+    -> (1,1,'Matematika','85'),
+    -> (2,2,'Matematika','78'),
+    -> (3,2,'Informatika','88'),
+    -> (4,3,'Informatika','90'),
+    -> (5,6,'Matematika','70');
+Query OK, 5 rows affected (0.116 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+MariaDB [latihan_join]> select * from siswa;
++----------+-------+---------+
+| id_siswa | nama  | kelas   |
++----------+-------+---------+
+|        1 | Andi  | X RPL 1 |
+|        2 | Budi  | X RPL 1 |
+|        3 | Citra | X RPL 2 |
+|        4 | Dinda | X RPL 2 |
+|        5 | Eko   | X RPL 3 |
++----------+-------+---------+
+5 rows in set (0.001 sec)
+
+MariaDB [latihan_join]> select * from nilai;
++----------+----------+-------------+-------+
+| id_nilai | id_siswa | mapel       | nilai |
++----------+----------+-------------+-------+
+|        1 |        1 | Matematika  |    85 |
+|        2 |        2 | Matematika  |    78 |
+|        3 |        2 | Informatika |    88 |
+|        4 |        3 | Informatika |    90 |
+|        5 |        6 | Matematika  |    70 |
++----------+----------+-------------+-------+
+5 rows in set (0.000 sec)
+
+MariaDB [latihan_join]> select siswa.nama, siswa.kelas, nilai.mapel, nilai.nilai
+    -> from siswa
+    -> inner join nilai
+    -> on siswa.id_siswa = nilai.id_siswa
+    -> order by nilai.nilai desc;
++-------+---------+-------------+-------+
+| nama  | kelas   | mapel       | nilai |
++-------+---------+-------------+-------+
+| Citra | X RPL 2 | Informatika |    90 |
+| Budi  | X RPL 1 | Informatika |    88 |
+| Andi  | X RPL 1 | Matematika  |    85 |
+| Budi  | X RPL 1 | Matematika  |    78 |
++-------+---------+-------------+-------+
+4 rows in set (0.000 sec)
+
+MariaDB [latihan_join]> select siswa.nama, siswa.kelas, nilai.mapel, nilai.nilai
+    -> from siswa
+    -> left join nilai
+    -> on siswa.id_siswa = nilai.id_siswa
+    -> order by siswa.nama asc;
++-------+---------+-------------+-------+
+| nama  | kelas   | mapel       | nilai |
++-------+---------+-------------+-------+
+| Andi  | X RPL 1 | Matematika  |    85 |
+| Budi  | X RPL 1 | Informatika |    88 |
+| Budi  | X RPL 1 | Matematika  |    78 |
+| Citra | X RPL 2 | Informatika |    90 |
+| Dinda | X RPL 2 | NULL        |  NULL |
+| Eko   | X RPL 3 | NULL        |  NULL |
++-------+---------+-------------+-------+
+6 rows in set (0.001 sec)
+
+MariaDB [latihan_join]> select siswa.nama, nilai.mapel, nilai.nilai
+    -> from siswa
+    -> right join nilai
+    -> on siswa.id_siswa = nilai.id_siswa
+    -> order by nilai.nilai desc
+    -> limit 2;
++-------+-------------+-------+
+| nama  | mapel       | nilai |
++-------+-------------+-------+
+| Citra | Informatika |    90 |
+| Budi  | Informatika |    88 |
++-------+-------------+-------+
+2 rows in set (0.001 sec)
+
+MariaDB [latihan_join]>
